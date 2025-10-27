@@ -14,9 +14,17 @@ export default function TestSeller() {
   const [stocksResult, setStocksResult] = useState<TestResult | null>(null);
   const [healthResult, setHealthResult] = useState<TestResult | null>(null);
   const [loading, setLoading] = useState<string | null>(null);
+  const [hasTestedWeather, setHasTestedWeather] = useState(false);
+  const [hasTestedStocks, setHasTestedStocks] = useState(false);
+  const [hasTestedHealth, setHasTestedHealth] = useState(false);
 
-  const test402Response = async (endpoint: string, setter: (result: TestResult) => void) => {
+  const test402Response = async (
+    endpoint: string, 
+    setter: (result: TestResult) => void,
+    setHasTested: (value: boolean) => void
+  ) => {
     setLoading(endpoint);
+    setHasTested(true);
     try {
       const response = await fetch(endpoint);
       const data = await response.json();
@@ -71,14 +79,14 @@ export default function TestSeller() {
             </p>
             
             <button
-              onClick={() => test402Response('/api/free/health', setHealthResult)}
+              onClick={() => test402Response('/api/free/health', setHealthResult, setHasTestedHealth)}
               disabled={loading !== null}
               className="w-full bg-green-600 hover:bg-green-700 disabled:bg-gray-400 text-white font-semibold py-3 px-4 rounded-lg transition-colors mb-4"
             >
               {loading === '/api/free/health' ? 'Testing...' : 'Test Free Endpoint'}
             </button>
 
-            {healthResult && (
+            {hasTestedHealth && healthResult && (
               <div className="border rounded-lg p-4 bg-gray-50">
                 <p className="text-sm font-semibold mb-2">
                   Status: <span className={healthResult.status === 200 ? 'text-green-600' : 'text-red-600'}>
@@ -106,14 +114,14 @@ export default function TestSeller() {
             </p>
             
             <button
-              onClick={() => test402Response('/api/premium/weather', setWeatherResult)}
+              onClick={() => test402Response('/api/premium/weather', setWeatherResult, setHasTestedWeather)}
               disabled={loading !== null}
               className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white font-semibold py-3 px-4 rounded-lg transition-colors mb-4"
             >
               {loading === '/api/premium/weather' ? 'Testing...' : 'Test 402 Response'}
             </button>
 
-            {weatherResult && (
+            {hasTestedWeather && weatherResult && (
               <div className="border rounded-lg p-4 bg-gray-50">
                 <p className="text-sm font-semibold mb-2">
                   Status: <span className={weatherResult.status === 402 ? 'text-orange-600' : 'text-red-600'}>
@@ -148,14 +156,14 @@ export default function TestSeller() {
             </p>
             
             <button
-              onClick={() => test402Response('/api/premium/stocks', setStocksResult)}
+              onClick={() => test402Response('/api/premium/stocks', setStocksResult, setHasTestedStocks)}
               disabled={loading !== null}
               className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-400 text-white font-semibold py-3 px-4 rounded-lg transition-colors mb-4"
             >
               {loading === '/api/premium/stocks' ? 'Testing...' : 'Test 402 Response'}
             </button>
 
-            {stocksResult && (
+            {hasTestedStocks && stocksResult && (
               <div className="border rounded-lg p-4 bg-gray-50">
                 <p className="text-sm font-semibold mb-2">
                   Status: <span className={stocksResult.status === 402 ? 'text-orange-600' : 'text-red-600'}>
